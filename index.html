@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title> Web Layout </title>
+<style>
+.container {
+    display: flex;
+    width: 100%;
+}
+
+article {
+    padding: 20px;
+    width: 70%;
+    background-color: lightgreen;
+    min-height: 300px;
+}
+
+.sidebar {
+    width: 30%;
+    background-color: lightgreen;
+    padding: 20px;
+}
+
+.sidebar ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.sidebar ul li a {
+    display: block;
+    padding: 10px;
+    text-decoration: none;
+    color: black;
+}
+
+.sidebar ul li a:hover {
+    background-color: lightgrey;
+}
+
+ul.nav {
+    display: flex;
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    background-color: darkgreen;
+}
+
+ul.nav li a {
+    display: block;
+    color: white;
+    padding: 14px 16px;
+    text-decoration: none;
+}
+
+ul.nav li a:hover {
+    background-color: lightgreen;
+    color: white;
+}
+
+header {
+    background-color: green;
+    padding: 5px;
+    text-align: center;
+    font-size: 35px;
+    color: black;
+}
+
+footer {
+    background-color: green;
+    padding: 5px;
+    text-align: center;
+    color: black;
+}
+
+section::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+li a, .dropbtn {
+  display: inline-block;
+  color: black;
+  text-align: left;
+  padding: 14px 16px;
+  text-decoration: none;
+}
+
+li a:hover, .dropdown:hover .dropbtn {
+  background-color: lightgreen;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: green;
+  min-width: auto;
+}
+
+.dropdown-content a {
+  color: white;
+  padding: 12px 16px;
+  text-decoration: none;
+  display: block;
+  text-align: left;
+}
+
+.dropdown-content a:hover {background-color: green;}
+
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+.word-grid-cell {
+    display: inline-block;
+    width: 20px;
+    text-align: center;
+    margin: 2px;
+    padding: 2px;
+}
+.highlight {
+    background-color: yellow;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+<header>
+ <h2>SDIHS</h2>
+ <h3 style="font-size: 18px;"> Exploring Agricultural Horizons: Tools, Skills, and Opportunities </h3>
+</header>
+
+<ul class="nav">
+<li><a href="#" onclick="loadContent('home')">Home</a></li>
+<li class="dropdown">
+<a href="javascript:void(0)" class="dropbtn">Activities</a>
+<div class="dropdown-content">
+<a href="#" onclick="loadContent('activity1')">Activity #1</a>
+<a href="#" onclick="loadContent('activity2')">Activity #2</a>
+<a href="#" onclick="loadContent('activity3')">Activity #3</a>
+</div>
+</li>
+<li class="dropdown">
+<a href="javascript:void(0)" class="dropbtn">Assessment</a>
+<div class="dropdown-content">
+<a href="#" onclick="loadContent('assessment1')">Assessment #1</a>
+<a href="#" onclick="loadContent('assessment2')">Assessment #2</a>
+<a href="#" onclick="loadContent('assessment3')">Assessment #3</a>
+</div>
+</li>
+<li><a href="#" onclick="loadContent('reference')">Reference</a></li>
+<li><a href="#" onclick="loadContent('about')">About</a></li>
+</ul>
+
+<section>
+<div class="container">
+<nav class="sidebar">
+ <ul>
+<li><a href="#" onclick="loadContent('content')">Content</a></li>
+<li><a href="#" onclick="loadContent('performance standard')">Performance Standard</a></li>
+<li><a href="#" onclick="loadContent('content standard')">Content Standard</a></li>
+<li><a href="#" onclick="loadContent(' learning competencies')">Learning Competencies</a></li>
+<li><a href="#" onclick="loadContent('objectives')">Objectives</a></li>
+</ul>
+</nav>
+
+<article id="content">
+<h2>Batang Santo, Likas Aktibo</h2>
+<h1>WELCOME TO OUR PERFORMANCE</h1>
+
+</article>
+</div>
+</section>
+
+<footer>
+<p>Fourth Year Student Batch 2025-2026.</p>
+</footer>
+
+<script>
+let wordHuntGrid = [];
+
+function loadContent(section) {
+const content = document.getElementById('content');
+
+if (section === 'home') {
+content.innerHTML = `
+   <h1>Santo Domingo Integrated High School</h1>
+      <p>
+   <h2>School Profile</h2>
+   <h3>Mission</h3>
+   <p>
+         To protect and promote the right of every Filipino to quality, equitable, culture-based, and complete basic education where: Students learn in a child-friendly, gender, sensitive, safe and motivating environment.<br>
+
+<br>Teachers facilitate learning and constantly nurture every learner Administrators and staff, as stewards of the Institution, Ensure an enabling and supportive environment for effective learning to happen.</br>
+
+<br>Family, community and other stakeholders are actively engaged and share responsibility for developing lifelong learners.</br>
+
+   <h3>Vision</h3>
+   <p>
+         We dream of Filipinos who passionately love their country and whose competencies and values enable them to realize their full potential and contribute meaningfully to building the nation.<br>
+
+<br>As a learner-centered public institution, the Department of Education continuously improves itself to better service its stakeholders.</br>
+
+   <h3>Core Values</h3>
+   <p>
+Maka-Diyos
+<br>Maka-tao
+<br>Maka-kalikasan
+<br>Maka-bansa
+        </p>
+`;
+} else if (section === 'about') {
+content.innerHTML = `
+   <h2>Group Members</h2>
+   <ul>
+     <li><a href="https://www.facebook.com/edralyn.delpilar" target="_blank">Edralyn Del Pilar</a></li>
+
+     <li><a href="https://www.facebook.com/share/1AKBBsrB6R/" target="_blank">Caila Tingson</a></li>
+
+     <li><a href="https://www.facebook.com/share/1C3P7oGxpc/" target="_blank">Anne Jullienne Verzosa</a></li>
+
+     <li><a href="https://www.facebook.com/share/18CMRHAWqy/" target="_blank">Jessa Mae Villaruel</a></li>
+
+     <li><a href="https://www.facebook.com/huzien.moncada" target="_blank">Huzien Moncada</a></li>
+   </ul>
+`;
+} else if (section === 'content') {
+content.innerHTML = `
+   <h2>Content</h2>
+   <h1>Q2: Understanding Computer System</h1>
+   <ul>
+   <li>Conversion of the computer number system</li>
+   </ul>
+
+   <h1>Evaluating Productivity Software Usage</h1>
+    <ul>
+    <li>Maximizing word processing unit</li>
+    <li>Optimizing presentation software usage</li>
+    <li>Enhancing spreadsheet software utilization</li>
+    </ul>
+
+    <h1>Q2: Exploring Agricultural Crops Production</h1>
+    <ul>
+    <li>Career and business opportunities in agriculture focusing on crop production</li>
+    </ul>
+
+`;
+} else if (section === 'performance standard') {
+content.innerHTML = `
+   <h2>Performance Standard</h2>
+   <h3>Quarter 1: Information and Communications Technology</h3>
+    <ul>
+   <li><strong>Lesson 6:</strong> Conversion of the Computer Number System
+    <ul>
+    <li><strong>Performance Standard:</strong> The learners convert number systems (Decimal, Binary, Octal, Hexadecimal) in practical scenarios.</li>
+    </ul>
+    </li>
+    <li><strong>Lesson 7:</strong> Maximizing Word Processing Software
+    <ul>
+    <li><strong>Performance Standard:</strong> The learners create, edit, and format documents, specifically using advanced features like Mail Merge, for specific purposes, such as in creating brochures or letters.</li>
+    </ul>
+    </li>
+    <li><strong>Lesson 8:</strong> Optimizing Presentation Software Usage
+    <ul>
+    <li><strong>Performance Standard:</strong> The learners produce interactive and visually appealing presentations using advanced tools (hyperlinks, animations, slide masters) to deliver information effectively.</li>
+    </ul>
+    </li>
+    <li><strong>Lesson 9:</strong> Enhancing Spreadsheet Software Utilization
+    <ul>
+    <li><strong>Performance Standard:</strong> The learners perform accurate data analysis, sorting, filtering, and create formulas/functions (e.g., SUMIF, AVERAGEIF) to manage and interpret data.</li>
+    </ul>
+    </li>
+    </ul>
+    
+    <h3>Quarter 2: Agriculture and Fishery Arts</h3>
+    <ul>
+    <li><strong>Lesson 1:</strong> Crop Production
+    <ul>
+    <li><strong>Performance Standard:</strong> Learners will be able to prepare for agricultural tasks, such as selecting tools and materials, and perform site preparation according to industry standards.</li>
+    </ul>
+    </li>
+    </ul>
+`;
+} else if (section === 'content standard') {
+content.innerHTML = `
+   <h2>Content Standard</h2>
+   <h3>Quarter 1: Information and Communications Technology</h3>
+   <ul>
+   <li><strong>Lesson 6:</strong> Conversion of the Computer Number System
+   <ul>
+   <li><strong>Content Standard:</strong> The learner demonstrates an understanding of the concepts and principles of computer number systems (binary, decimal, octal, hexadecimal).</li>
+   </ul>
+   </li>
+   <li><strong>Lesson 7:</strong> Maximizing Word Processing Software
+   <ul>
+   <li><strong>Content Standard:</strong> The learner demonstrates an understanding of the use of advanced word processing software features, including page breaks, auto tables of contents, mail merge, and references.</li>
+   </ul>
+   </li>
+   <li><strong>Lesson 8:</strong> Optimizing Presentation Software Usage
+   <ul>
+   <li><strong>Content Standard:</strong> The learner demonstrates an understanding of the concepts and techniques in creating effective presentations, including the use of master slides, transitions, animations, and hyperlinks.</li>
+   </ul>
+   </li>
+   <li><strong>Lesson 9:</strong> Enhancing Spreadsheet Software Utilization
+   <ul>
+   <li><strong>Content Standard:</strong> The learner demonstrates an understanding of the use of electronic spreadsheet software, including basic parts, functions (SUM, AVERAGE, etc.), formatting, and conditional formatting.</li>
+   </ul>
+   </li>
+   </ul>
+
+   <h3>Quarter 2: Agriculture and Fishery Arts</h3>
+   <ul>
+   <li><strong>Lesson 1:</strong> Career and Business Opportunities in Agriculture (Focusing on Crop Production)
+   <ul>
+   <li><strong>Content Standard:</strong> The learner demonstrates an understanding of the concepts, importance, and various career and business opportunities in agricultural crop production.</li>
+    </ul>
+    </li>
+    </ul>
+`;
+} else if (section === ' learning competencies') {
+content.innerHTML = `
+  <h2>Learning Competencies</h2>
+  <h1>Quarter 1: Understanding Computer System & Productivity Software</h1>
+    <ul>
+    <li><strong>LC6:</strong> The learners apply conversion of computer number system.</li>
+    <li><strong>LC7:</strong> The learners create a word document with page breaks, auto table of contents, mail merge, and references.</li>
+    <li><strong>LC8:</strong> The learners create a presentation with a master slide, motion paths, hyperlinks, and action buttons.</li>
+    <li><strong>LC9:</strong> The learners create spreadsheets with conditional formatting and data analysis.</li>
+    </ul>
+
+   <h1>Quarter 2: Exploring Agricultural Crops Production</h1>
+    <ul>
+   <li><strong>LC1:</strong> The learners discuss career and business opportunities in agriculture.</li>
+    </ul>
+`;
+} else if (section === 'objectives') {
+content.innerHTML = `
+   <h2>Objectives</h2>
+   <h1>Quarter 1</h1>
+    <ul>
+    <li><strong>LC6:</strong> Learning Objectives: At the end of this lesson, you are expected to:
+    <ul>
+    <li>1. Identify the steps in converting number systems.</li>
+    <li>2. Perform conversion of number systems such as binary, octal, decimal, and hexadecimal.</li>
+    <li>3. Recognize the importance of accuracy and precision in computer operations.</li>
+    </ul>
+    </li>
+    <li><strong>LC7:</strong> Learning Objectives: At the end of this lesson, you are expected to:
+    <ul>
+    <li>1. Cite examples of open-source word processing software.</li>
+    <li>2. Discuss the functions of page breaks, auto tables, mail merge, and referencing in word processing software.</li>
+    <li>3. Use page breaks, auto tables of contents, mail merge, and references in creating Word documents.</li>
+    <li>4. Appreciate the use of page breaks, auto tables of contents, mail merge, and references.</li>
+    </ul>
+    </li>
+    <li><strong>LC8:</strong> Learning Objectives: At the end of this lesson, you are expected to:
+    <ul>
+    <li>1. Discuss the rules for creating presentations, specifically using the functions of master slide, motion paths, hyperlinks, and action buttons.</li>
+    <li>2. Use master slide, motion paths, hyperlinks, and action buttons in creating a slide presentation.</li>
+    <li>3. Recognize the use of master slide, motion paths, hyperlinks, and action buttons in creating presentations.</li>
+    </ul>
+    </li>
+    <li><strong>LC9:</strong> Learning Objectives: At the end of this lesson, you are expected to:
+    <ul>
+    <li>1. Cite examples of open-source spreadsheet software.</li>
+    <li>2. Discuss conditional formatting functions and data analysis in spreadsheet software.</li>
+    <li>3. Perform procedures in conditional formatting and data analysis when creating spreadsheet documents.</li>
+    </ul>
+    </li>
+    </ul>
+
+   <h1>Quarter 2</h1>
+   <ul>
+   <li><strong>LC1:</strong> Lesson Objectives: At the end of this lesson, you are expected to:
+   <ul>
+   <li>1. Identify career and business opportunities in agriculture.</li>
+   <li>2. Explain career and business opportunities in agriculture.</li>
+   </ul>
+   </li>
+    </ul>  
+`;
+} else if (section === 'activity1') {
+content.innerHTML = `
+    <h2>Activity no.1</h2>
+    <h1>Find it</h1>
+    <p><strong>Directions:</strong> Compare the two documents below. Spot (12) differences then circle them. Write your answer on a separate sheet of paper.</p>
+
+    <p><strong>UNANG DOKUMENTO:</strong></p>
+    <h1>Ang Pambansang Awit ng Pilipinas<br>
+    LUPANG HINIRANG<br>
+    Titik ni Jose Palma<br>
+    Himno ni Julian Felipe</h1>
+
+    <p>Bayang Magiliw, Perlas ng Silanganan<br>
+    Alab ng Puso sa dibdib moy buhay<br>
+    Lupang Hinirang, Duyan ka ng magiting<br>
+    Sa manlulupig di ka pasisil</p>
+
+    <p>Sa dagat at bundok<br>
+    Sa simoy at sa langit mong bughaw<br>
+    May dilag ang tula<br>
+    At awit sa paglayang minanahal</p>
+
+    <p>Ang kislap ng watawat moy<br>
+    Tagumpay na nagningning<br>
+    Ang bituin at araw niya<br>
+    Kailan pa may di magdidilim</p>
+
+    <p>Lupa ng araw, ng luwalhatit pagsinta<br>
+    Buhay ay langit sa piling mo<br>
+    Aming ligaya na pag may mang-aapi<br>
+    Ang mamatay nang dahil sa iyo</p>
+
+    <p><strong>PANGALAWANG DOKUMENTO:</strong></p>
+    <h1>Ang Pambansang Himno ng Pilipinas<br>
+    LUPANG HINIRANG<br>
+    Titik ni Jose Palma<br>
+    Himno ni Julian Felipe</h1>
+
+    Bayang Magiliw, Perlas ng Silanganan<br>
+    Alab ng Puso sa dibdib moy bahay<br>
+    Lupang Hinirang, Duyan ka ng magiting<br>
+    Sa manlulupig di ka pasisil</p>
+
+    <p>Sa dagat at bundok<br>
+    Sa simoy at sa langit mong bughaw<br>
+    May dilag ang tula<br>
+    At awit sa paglayang minamahal</p>
+
+    <p>Ang kislap ng watawat moy<br>
+    Tagumpay na nagningning<br>
+    Ang bituin at buwan niya<br>
+    Kailan pa may di magdidilim</p>
+
+    <p>Lupa ng araw, ng luwalhatit pagsinta<br>
+    Buhay ay langit sa piling mo<br>
+    Aming ligaya na pag may mang-aapi<br>
+    Ang mamatay nang dahil sa iyo</p>
+  `;
+} else if (section === 'activity2') {
+content.innerHTML = `
+    <h2>Activity no.2</h2>
+    <h1>Matching Type</h1>
+    <p><strong>Directions:</strong> Match the career terms in column A with the descriptions in column B. Write your answers on a separate sheet of paper.</p>
+    
+    <h4>COLUMN A</h4>
+    <ol>
+        <li>Agribusiness Manager</li>
+        <li>Agronomist</li>
+        <li>Aquaculturist</li>
+        <li>Crop Production Technician</li>
+        <li>Livestock Technician</li>
+        <li>Agriculture and Fisheries Entrepreneur</li>
+        <li>Agri-Tourism Operator</li>
+        <li>Grain Trading</li>
+        <li>International Trade Consulting</li>
+        <li>Organic Farming</li>
+        <li>Hydroponics</li>
+        <li>Aquaculture Entrepreneur</li>
+    </ol>
+
+    <h4>COLUMN B</h4>
+    <ol type="A">
+
+        <li>Understands the growth, development, and production of aquatic animals</li></br>
+        <li>Establishes and runs own farming companies with an emphasis on profitability, sustainability, and innovation in agricultural, animal, and fisheries production</li></br>
+        <li>Guides farmers on the effective and sustainable planting, growing, and harvesting of crops, with an emphasis on crop production and soil management</li></br>
+        <li>Uses nutrient-rich water solutions to produce plants without the need for soil</li></br>
+        <li>A businessperson who engages in and manages the commercial production of aquatic organisms, such as fish, shellfish, and seaweed</li></br>
+        <li>Manages the business aspects of farming activities, including agricultural product management, marketing, and planning</li></br>
+        <li>Provides guidance to agricultural traders regarding international markets, trade laws, tariffs, and export-import protocols for agricultural goods</li></br>
+        <li>Entails the purchase and sale of grains, including barley, wheat, corn, and rice both domestically and abroad</li></br>
+        <li>Farms that welcome guests and can provide pick-your-own food, farm accommodations, farm tours, and agricultural education programs</li></br>
+        <li>Entails avoiding the use of artificial fertilizers, herbicides, and pesticides in favor of sustainability and natural processes. Market prices are frequently higher for organic produce</li></br>
+        <li>Helps with the planting, raising, and harvesting of crops; tends to crops; operates agricultural equipment; and applies pesticides and fertilizers</li></br>
+        <li>Ensures the well-being and production of animals through proper care and monitors the animals upkeep, feeding, and reproduction</li>
+   </ol>
+‎  `;
+} else if (section === 'activity3') {
+
+const gridRows = [
+    "RROCOLOCCORO",
+    "CPCSCLLLMM SC".replace(/ /g, "").padEnd(12, "").slice(0,12),
+    "LRIEETGCRREA",
+    "SOCL LMIOLAIM".replace(/ /g, "").padEnd(12, "").slice(0,12),
+    "EGHIIINMTTTH",
+    "TRPFPTGPMGET",
+    "AAAOLIEUGITI",
+    "GMRLIPNTCNTR",
+    "CNTTIFIENIEO",
+    "IIGOGNNROGTG".slice(0,12),
+    "GNNLETGINIAL",
+    "OGIT TUYCKNTA".replace(/ /g, "").padEnd(12, "").slice(0,12),
+    "CPRXOPNSHPPM".slice(0,12),
+    "AR IITNEHPAAI".replace(/ /g, "").padEnd(12, "").slice(0,12),
+    "MSSHN TGPNTTT".replace(/ /g, "").padEnd(12, "").slice(0,12),
+    "HEETTGPGOGRT",
+    "TTTTUNRRKNOH".slice(0,12),
+    "IERNINGOINORG".slice(0,12),
+    "RTAOTTTCOPTT".slice(0,12),
+    "OTH WUU CY LMC".replace(/ /g, "").padEnd(12, "").slice(0,12)
+];
+
+wordHuntGrid = gridRows.map(row => row.split(""));
+
+let formattedGrid = '<div style="font-family: monospace; line-height: 1.8; margin: 15px 0; padding: 10px; border: 1px solid #ccc; display: inline-block;">';
+gridRows.forEach((row, rIdx) => {
+    row.split("").forEach((char, cIdx) => {
+        formattedGrid += `<span class="word-grid-cell" id="cell-${rIdx}-${cIdx}">${char}</span>`;
+    });
+    formattedGrid += '<br>';
+});
+formattedGrid += '</div>';
+
+content.innerHTML = `
+    <h2>Activity no.3</h2>
+    <h3>Word Hunt! - Computer Number Systems</h3>
+    <p><strong>Directions:</strong>Find the words associated with the practical scenarios where computer number systems are used.</p>
+    
+    <h4>Word Search Grid:</h4>
+    ${formattedGrid}
+`;
+} else if (section === 'assessment1') {
+    content.innerHTML = `
+    <h2>Assessment no.1</h2>
+    <p><strong>Directions:</strong> Please choose the correct letter of your answer from the given choices. Write your answer on a separate sheet of paper.</p>
+
+    <ol>
+        <li>The number system with 0 and 1 representing the power of 2.<br>
+            A. Decimal system<br>
+            B. Binary system<br>
+            C. Octal system<br>
+            D. Hexadecimal system
+        </li><br><br>
+
+        <li>This system is useful in compactly representing binary data in computer programming, a shorthand way of representing binary data.<br>
+            A. Decimal system<br>
+            B. Binary system<br>
+            C. Octal system<br>
+            D. Hexadecimal system
+        </li><br><br>
+
+        <li>Number system that is easy for humans to understand and work with because it is aligned with how we naturally count and express quantities.<br>
+            A. Decimal system<br>
+            B. Binary system<br>
+C. Octal system<br>
+            D. Hexadecimal system
+        </li><br><br>
+
+        <li>This system digits corresponds to a group of four binary digits (bits).<br>
+            A. Decimal system<br>
+            B. Binary system<br>
+            C. Octal system<br>
+            D. Hexadecimal system
+        </li><br><br>
+
+        <li>The usual number system from 0-9 and is most used by humans.<br>
+            A. Decimal system<br>
+            B. Binary system<br>
+            C. Octal system<br>
+            D. Hexadecimal system
+        </li><br><br>
+
+        <li>This system uses digits 0 through 9 and letters A through F to represent values from 0 to 15.<br>
+            A. Decimal system<br>
+            B. Binary system<br>
+            C. Octal system<br>
+            D. Hexadecimal system
+        </li><br><br>
+
+        <li>The system uses digits 0 through 7 where each digit corresponds to 3 binary digits.<br>
+            A. Decimal system<br>
+            B. Binary system<br>
+            C. Octal system<br>
+            D. Hexadecimal system
+        </li><br><br>
+
+        <li>This system is not fundamental as binary, but it bridges the gap between human and machine. It serves as an intermediate step for programmers.<br>
+            A. Decimal system<br>
+            B. Binary system<br>
+            C. Octal system<br>
+            D. Hexadecimal system
+        </li>
+    </ol>
+ `;
+} else if (section === 'assessment2') {
+    content.innerHTML = `
+    <h2>Assessment no.2</h2>
+    <p><strong>Directions:</strong> Please choose the correct letter of your answer from the given choices</p>
+    <ol>
+        <li>A software that enables user to encode, create, save, store, and print text document<br>
+            A. Document processor software<br>
+            B. Word processing software<br>
+            C. Spreadsheet software<br>
+            D. Presentation software
+        </li><br><br>
+
+        <li>This refers to the use of software to create, edit, format, and print text documents<br>
+            A. Spreadsheet software<br>
+            C. Document processor software<br>
+            B. Presentation software<br>
+            D. Word processing software
+        </li><br><br>
+
+        <li>A word processing software feature that allows the user to format the layout and apply professional touch to the text documents.<br>
+            A. Page break<br>
+            B. Auto table of contents<br>
+            C. Mail merge<br>
+            D. References
+        </li><br><br>
+
+        <li>A word processing software feature that creates bulk of letters, documents, and invitations in just a click.<br>
+            A. Page break<br>
+            B. Auto table of contents<br>
+            C. Mail merge<br>
+            D. References
+        </li><br><br>
+
+        <li>A word processing software feature that enhances readability and aids in document navigation.<br>
+            A. Page break<br>
+            B. Auto table of contents<br>
+            C. Mail merge<br>
+            D. References
+        </li><br><br>
+
+        <li>To start the mail merge, go to this tab then click the drop-down arrow next to Start Mail Merge and select Step-by-Step Mail Merge Wizard<br>
+            A. Insert<br>
+            B. References<br>
+            C. Mailings<br>
+            D. Design
+        </li><br><br>
+
+        <li>A word processing software feature that refers to interconnected features like citations within the text and a bibliography or reference list..<br>
+            A. Page break<br>
+            B. Auto table of contents<br>
+            C. Mail merge<br>
+            D. References
+        </li><br><br>
+
+        <li>This software is used to create visual presentations which is also called as slide software. It consists of multiple slides with images, charts, texts, and other elements needed in presenting data.<br>
+            A. Document processor software<br>
+            B. Word processing software<br>
+            C. Spreadsheet software<br>
+            D. Presentation software
+        </li><br><br>
+
+        <li>The tool which can be used to present slides in a non-linear order?<br>
+            A. Slide sorter<br>
+            C. Hyperlink<br>
+            B. Slide show<br>
+            D. Slide layout
+        </li><br><br>
+
+        <li>This is the template slide for all your slides that maintains consistency across all slides.<br>
+            A. Master slide<br>
+            C. Motion path<br>
+            B. Layout master<br>
+            D. Hyperlink
+        </li><br><br>
+
+        <li>In presentation software, these allow you to create interactive elements that users can click to navigate to other slides, external websites, files, or even email addresses.<br>
+            A. Master slide<br>
+            B. Layout master<br>
+            C. Action buttons<br>
+            D. Hyperlink
+        </li><br><br>
+
+        <li>A software that is very beneficial to all as tools in reporting, presenting, and collaborating with colleagues.<br>
+            A. Document proce
+ssor software<br>
+            B. Word processing software<br>
+            C. Spreadsheet software<br>
+            D. Presentation software
+        </li><br><br>
+
+        <li>These customizable buttons, clickable shapes, serve as navigation aids, triggers for animations, or links to external sources, enhancing the overall interactivity of the slides.<br>
+            A. Master slide<br>
+            B. Layout master<br>
+            C. Action buttons<br>
+            D. Hyperlink
+        </li>
+    </ol>
+  `;
+} else if (section === 'assessment3') {
+    content.innerHTML = `
+    <h2>Assessment no.3</h2>
+    <p><strong>Directions:</strong> Choose the letter of the correct answer and write it on a separate sheet of paper.</p>
+
+    <ol>
+        <li>In crop production, which of the following is not a career option?<br>
+            A. Agronomist<br>
+            B. Veterinarian<br>
+            C. Farm manager<br>
+            D. Plant breeder
+        </li><br><br>
+
+        <li>Among these, which one is a HAND tool for digging and moving soil?<br>
+            A. Tractor<br>
+            C. Combine harvester<br>
+            B. Shovel<br>
+            D. Irrigation system
+        </li><br><br>
+
+        <li>Gardening and farming is a work by hands, why is it important to wash your hands after gardening or farming?<br>
+            A. To remove dirt and prevent infection<br>
+            B. To cool down your hands<br>
+            C. To prepare for lunch<br>
+            D. To check for blisters
+        </li><br><br>
+
+        <li>For farm work, which of these is NOT personal protective equipment (PPE)?<br>
+            A. Goggles<br>
+            C. Bandana<br>
+            B. Heavy boots<br>
+            D. Gloves
+        </li><br><br>
+
+        <li>Adding decomposed plant and animal matter to the soil is called<br>
+            A. Tilling<br>
+            C. Weeding<br>
+            B. Harvesting<br>
+            D. Composting
+        </li><br><br>
+
+        <li>Leaving crop residue on the field after harvest can help to<br>
+            A. Suppress weeds<br>
+            B. Enrich the soil<br>
+            C. Attract harmful animals<br>
+            D. Make harvesting difficult next season
+        </li><br><br>
+
+        <li>Of these, which is NOT regarded as farm waste?<br>
+            A. Spoiled vegetables<br>
+            C. Used engine oil<br>
+            B. Empty fertilizer bags<br>
+            D. Harvested crops
+        </li><br><br>
+
+        <li>Why is it important to manage farm waste properly?<br>
+            A. To create more work for farmhands<br>
+            B. To protect the environment and human health<br>
+            C. To attract more insects to the farm<br>
+            D. To save money on buying new supplies
+        </li><br><br>
+
+        <li>When harvesting crops, it's important to<br>
+            A. Pick everything, regardless of ripeness<br>
+            B. Only collect the mature and healthy parts<br>
+            C. Leave the field messy for animals<br>
+            D. Work as quickly as possible without checking quality
+        </li><br><br>
+
+        <li>Farmers who grow fruits and vegetables for sale directly to consumers might be involved in<br>
+            A. Aquaculture<br>
+            C. Vertical farming<br>
+            B. Dairy farming<br>
+            D. Cash crop production
+        </li><br><br>
+
+        <li>A scientist who studies ways to improve crop yields and resistance to diseases is called a<br>
+            A. Soil scientist<br>
+            B. Agricultural engineer<br>
+            C. Agronomist<br>
+            D. Geneticist
+        </li><br><br>
+
+        <li>A business that dries and packages fruits for long-term storage is involved in<br>
+            A. Crop rotation<br>
+            C. Value-added agriculture<br>
+            B. Aquaculture<br>
+            D. Hydroponics
+        </li><br><br>
+
+        <li>When using a sharp tool like a machete, it's important to<br>
+            A. Run with it in your hand<br>
+            B. Keep it out of reach of children<br>
+            C. Cut towards yourself<br>
+            D. Always wear gloves
+        </li><br><br>
+
+        <li>The first step in preparing land for planting is to<br>
+            A. Plant the seeds<br>
+            B. Loosen and aerate the soil<br>
+            C. Apply fertilizer<br>
+            D. Water the ground heavily
+        </li><br><br>
+
+        <li>The process of collecting mature crops is called<br>
+            A. Planting<br>
+            C. Harvesting<br>
+            B. Weeding<br>
+            D. Fertilizing
+        </li><br><br>
+
+        <li>Turning animal manure and plant leftovers into nutrient-rich soil is called<br>
+            A. Burning<br>
+            C. Landfilling<br>
+            B. Composting<br>
+            D. Leaching
+        </li><br><br>
+
+        <li>Broken tools and machinery on the farm should be<br>
+            A. Left to rust in the corner<br>
+            B. Repaired if possible<br>
+            C. Thrown away with regular garbage
+<br>
+            D. Used for building a scarecrow
+        </li><br><br>
+
+        <li>When harvesting crops, it's important to<br>
+            A. Pick everything, regardless of ripeness<br>
+            B. Only collect the mature and healthy parts<br>
+            C. Leave the field messy for animals<br>
+            D. Work as quickly as possible without checking quality
+        </li><br><br>
+
+        <li>Storing harvested crops in a cool, well-ventilated area helps to<br>
+            A. Speed up ripening<br>
+            B. Maintain freshness and quality<br>
+            C. Attract beneficial insects<br>
+            D. Encourage faster seed germination
+        </li><br><br>
+
+        <li>Shearing is a harvesting technique used for<br>
+            A. Picking apples<br>
+            C. Gathering com cobs<br>
+            B. Cutting leafy greens<br>
+            D. Removing sheep wool
+        </li>
+    </ol>
+`;
+} else if (section === 'reference') {
+    content.innerHTML = `
+    <h2>Reference</h2>
+     
+<ul>
+   <li><strong>Learning Materials:</strong> Scribd-uploaded learning module or K-12 learning plan for Grade 7 or 8 Technology and Livelihood Education (TLE)</li>
+   <li><strong>TLE Teacher:</strong> Ma'am Marites T. Osio</li>
+    </ul>  
+  `;
+}
+}
+</script>
+</body>
+</html>
